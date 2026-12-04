@@ -13,7 +13,7 @@
 //   1. Feste Adressen, die sich aus Buch und Kapitel bauen lassen – die
 //      Übersichtsvideos von BibleProject sind nach Kapitelspannen geschnitten
 //      (Matthäus 1-13 und 14-28, Lukas 1-9 und 10-24, Johannes 1-12 und
-//      13-21), und bibletunes nummeriert seine Folgen je Kapitel.
+//      13-21), und bibletunes hat je nach Staffel unterschiedliche Folgenadressen.
 //   2. Der eigene Modus „Hören & Sehen“, der zeigt, was der Index zu diesem
 //      Kapitel hergibt – heute wenig, morgen mehr.
 //
@@ -124,13 +124,30 @@ export const BT_BY_BOOK: Record<string, BtBook> = Object.fromEntries(
   BT_BOOKS.map((b) => [b.book, b]),
 );
 
-/**
- * Die erste Folge zu einem Kapitel. bibletunes teilt jedes Kapitel in
- * mehrere Folgen und nummeriert sie durch (`matthaus-5-teil-1`); wie viele es
- * je Kapitel sind, sagt nur die Seite selbst – deshalb führt der Weg über
- * Teil 1 und von dort weiter.
- */
+// Die Markus-Staffel von 2024 nutzt keine Kapitel-/Teil-Slugs. Dies sind
+// die Folgen zu Vers 1 aus ihrer offiziellen Liste: https://bibletunes.de/books/nt/markus
+const MARK_EPISODE_URLS: Readonly<Partial<Record<number, string>>> = {
+  1: 'https://bibletunes.de/markus-11-8-johannes-der-wegbereiter',
+  2: 'https://bibletunes.de/markus-21-12-teil-1-und-ploetzlich-konnte-ich-wieder-laufen',
+  3: 'https://bibletunes.de/markus-31-6-ein-wunder-am-ruhetag',
+  4: 'https://bibletunes.de/markus-41-20-auf-den-spuren-des-saemanns',
+  5: 'https://bibletunes.de/markus-51-20-die-geschichte-des-besessenen-von-gerasa',
+  6: 'https://bibletunes.de/markus-61-6-unglaube-laehmt-wunder',
+  7: 'https://bibletunes.de/markus-71-13-wahre-liebe-leben-lernen',
+  8: 'https://bibletunes.de/markus-81-10-4000-menschen-satt-tatsache-oder-legende',
+  9: 'https://bibletunes.de/markus-91-8-jesus-in-all-seiner-macht',
+  10: 'https://bibletunes.de/markus-101-12-jesus-und-die-frage-nach-ehe-und-scheidung',
+  11: 'https://bibletunes.de/markus-111-11-einzug-in-jerusalem',
+  12: 'https://bibletunes.de/markus-121-12-das-gleichnis-vom-weinberg',
+  13: 'https://bibletunes.de/markus-131-8-der-anfang-vom-ende',
+  14: 'https://bibletunes.de/markus-141-9-ein-kostbares-geschenk',
+  15: 'https://bibletunes.de/markus-151-15-pilatus-faellt-sein-urteil',
+  16: 'https://bibletunes.de/markus-161-8-das-leere-grab',
+};
+
+/** Die erste Folge zu einem Kapitel. Die älteren Staffeln nutzen Kapitel-/Teil-Slugs. */
 export function bibleTunesEpisodeUrl(book: string, chapter: number): string | undefined {
+  if (book === 'Mark') return MARK_EPISODE_URLS[chapter];
   const b = BT_BY_BOOK[book];
   return b ? `https://bibletunes.de/${b.slug}-${chapter}-teil-1` : undefined;
 }
