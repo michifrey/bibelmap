@@ -63,12 +63,12 @@ export const SOURCES: Source[] = [
   { id: 'peacemaker', label: 'Vertrags- und Abkommenstexte', by: 'UN Peacemaker', kind: 'primary', url: 'https://peacemaker.un.org/' },
   { id: 'avalon', label: 'Quellentexte zum Nahen Osten', by: 'Avalon Project, Yale Law School', kind: 'archive', url: 'https://avalon.law.yale.edu/subject_menus/mideast.asp' },
   { id: 'bpb', label: 'Dossier Israel', by: 'Bundeszentrale für politische Bildung', kind: 'reference', url: 'https://www.bpb.de/themen/naher-mittlerer-osten/israel/' },
-  { id: 'bpb_konflikt', label: 'Dossier Israel und Palästina', by: 'Bundeszentrale für politische Bildung', kind: 'reference', url: 'https://www.bpb.de/themen/naher-mittlerer-osten/israel-und-palaestina/' },
+  { id: 'bpb_konflikt', label: 'Der israelisch-palästinensische Konflikt', by: 'Bundeszentrale für politische Bildung', kind: 'reference', url: 'https://www.bpb.de/themen/naher-mittlerer-osten/israel/israel-2026/580710/der-israelisch-palaestinensische-konflikt/' },
   { id: 'yadvashem', label: 'Schoa – Forschung und Gedenken', by: 'Yad Vashem', kind: 'archive', url: 'https://www.yadvashem.org/' },
   { id: 'britishmuseum', label: 'Sammlung Alter Orient', by: 'British Museum', kind: 'archive', url: 'https://www.britishmuseum.org/collection' },
   { id: 'imj', label: 'Sammlung', by: 'Israel Museum, Jerusalem', kind: 'archive', url: 'https://www.imj.org.il/en' },
   { id: 'reuters', label: 'Laufende Berichterstattung', by: 'Reuters', kind: 'press', url: 'https://www.reuters.com/world/middle-east/' },
-  { id: 'tagesschau', label: 'Laufende Berichterstattung', by: 'ARD-Tagesschau', kind: 'press', url: 'https://www.tagesschau.de/ausland/nahost/' },
+  { id: 'tagesschau', label: 'Laufende Berichterstattung', by: 'ARD-Tagesschau', kind: 'press', url: 'https://www.tagesschau.de/thema/nahost' },
 ];
 
 export const SOURCE_BY_ID = Object.fromEntries(SOURCES.map((s) => [s.id, s])) as Record<string, Source>;
