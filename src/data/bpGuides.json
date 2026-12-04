@@ -4,5 +4,10 @@
   "1Kgs": "books-of-kings",
   "2Kgs": "books-of-kings",
   "1Chr": "books-of-chronicles",
-  "2Chr": "books-of-chronicles"
+  "2Chr": "books-of-chronicles",
+  "Ezra": "book-of-ezra-nehemiah",
+  "Neh": "book-of-ezra-nehemiah",
+  "1John": "books-of-1-3-john",
+  "2John": "books-of-1-3-john",
+  "3John": "books-of-1-3-john"
 }
