@@ -190,11 +190,11 @@ export const ROAD: RoadStop[] = [
     tag: { de: 'offen · PRD § 10', en: 'open · PRD § 10' },
     title: { de: 'Die letzten geratenen Adressen', en: 'The last guessed addresses' },
     body: {
-      de: 'Die Links zu den BibleProject-Lesehilfen werden aus dem Buchnamen gebildet; Ausnahmen stehen von Hand daneben. „npm run check:bp“ klopft alle 63 ab – nur ist bibleproject.com aus der Entwicklungsumgebung gesperrt. Es fehlt ein Lauf mit Netz.',
-      en: 'Links to the BibleProject reading guides are built from the book name, with exceptions listed by hand. “npm run check:bp” tests all 63 – but bibleproject.com is blocked from the development environment. What is missing is one run with network access.',
+      de: 'Die Links zu den BibleProject-Lesehilfen werden aus dem Buchnamen gebildet; Ausnahmen stehen von Hand daneben. „npm run check:bp“ prüft die 60 unterschiedlichen Adressen. Der tägliche Linkcheck meldet bestätigte Ausfälle.',
+      en: 'Links to the BibleProject reading guides are built from the book name, with exceptions listed by hand. “npm run check:bp” checks the 60 distinct URLs. The daily link check reports confirmed failures.',
     },
     status: 'planned',
-    figure: { value: '63', label: { de: 'Adressen ungeprüft', en: 'addresses unverified' } },
+    figure: { value: '60', label: { de: 'Guide-Adressen', en: 'guide URLs' } },
   },
   {
     id: 'v1',

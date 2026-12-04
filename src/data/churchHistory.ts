@@ -43,7 +43,7 @@ export const SOURCES: ChurchSource[] = [
   { id: 'papalenc', label: 'Texte der ökumenischen Konzilien', by: 'Papal Encyclicals Online', kind: 'primary', url: 'https://www.papalencyclicals.net/councils/' },
   { id: 'vatican', label: 'Konzils- und Lehrtexte', by: 'Heiliger Stuhl', kind: 'archive', url: 'https://www.vatican.va/archive/index.htm' },
   { id: 'trent', label: 'Kanones und Dekrete des Konzils von Trient', by: 'Papal Encyclicals Online', kind: 'primary', url: 'https://www.papalencyclicals.net/councils/trent.htm' },
-  { id: 'ekd', label: 'Barmer Theologische Erklärung, 1934', by: 'Evangelische Kirche in Deutschland', kind: 'primary', url: 'https://www.ekd.de/Barmer-Theologische-Erklarung-11298.htm' },
+  { id: 'ekd', label: 'Barmer Theologische Erklärung, 1934', by: 'Evangelische Kirche in Deutschland', kind: 'primary', url: 'https://www.ekd.de/11295.htm' },
   { id: 'oikoumene', label: 'Ökumenischer Rat der Kirchen', by: 'ÖRK / WCC', kind: 'archive', url: 'https://www.oikoumene.org/' },
   { id: 'britannica', label: 'Nachschlagen', by: 'Encyclopædia Britannica', kind: 'ref', url: 'https://www.britannica.com/' },
   { id: 'wikipedia', label: 'Nachschlagen', by: 'Wikipedia', kind: 'ref', url: 'https://de.wikipedia.org/' },
