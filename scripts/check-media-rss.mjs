@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import { mergeSlidingRss } from './lib/sliding-rss.mjs';
+
+const feed = (...items) => '<rss version="2.0"><channel>' + items.join('') + '</channel></rss>';
+const item = (id, title) => '<item><guid isPermaLink="false">' + id + '</guid><title>' + title + '</title></item>';
+const old = feed(item('2', 'old title'), item('1', 'older sermon'));
+const recent = feed(item('3', 'older sermon'), item('2', 'corrected title'));
+const combined = mergeSlidingRss(old, recent);
+assert.match(combined, /<guid[^>]*>1<\/guid>/);
+assert.equal((combined.match(/<item>/g) || []).length, 3);
+assert.match(combined, /corrected title/);
+assert.doesNotMatch(combined, /old title/);
+assert.equal(mergeSlidingRss(combined, recent), combined);
+assert.equal(mergeSlidingRss(null, recent), recent);
+assert.throws(() => mergeSlidingRss(old, '<html>error</html>'));
+assert.throws(() => mergeSlidingRss(old, feed('<item><title>no GUID</title></item>')));
+assert.throws(() => mergeSlidingRss(old, recent.replace('version="2.0"', 'version="1.0"')));
+const cdata = feed(item('4', '<![CDATA[<item> <guid>not-a-guid</guid> </item>]]>'));
+const mergedCdata = mergeSlidingRss(cdata, recent);
+assert.match(mergedCdata, /<guid[^>]*>4<\/guid>/);
+assert.match(mergedCdata, /<!\[CDATA\[<item> <guid>not-a-guid<\/guid> <\/item>\]\]>/);
+console.log('RSS-Fenster, stabile GUIDs, CDATA und fehlerhafte Antworten geprüft.');

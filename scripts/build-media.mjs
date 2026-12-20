@@ -14,6 +14,7 @@
 // result is reproducible. Sources live in data/media/sources.json.
 
 import fs from 'node:fs';
+import { mergeSlidingRss } from './lib/sliding-rss.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadBooks, buildLexicon, findRefs, formatRef } from './lib/bibleref.mjs';
@@ -176,8 +177,10 @@ async function loadFeed(source) {
       const res = await fetch(feed, { headers: { 'user-agent': 'bibelmap/0.1' } });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const xml = await res.text();
+      const previous = source.archiveRss && fs.existsSync(cache) ? fs.readFileSync(cache, 'utf8') : null;
+      const cached = source.archiveRss ? mergeSlidingRss(previous, xml) : xml;
       fs.mkdirSync(RAW, { recursive: true });
-      fs.writeFileSync(cache, xml);
+      fs.writeFileSync(cache, cached);
       console.log(`${Math.round(xml.length / 1024)} KB`);
     } catch (err) {
       console.log(`fehlgeschlagen (${err.message}) — nutze den Cache, falls vorhanden`);
