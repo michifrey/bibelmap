@@ -74,7 +74,7 @@ export const ROAD: RoadStop[] = [
       en: 'Load halved and pinned down with a budget; keyboard, headings and tap targets brought up to standard. Check scripts have watched over it since.',
     },
     status: 'done',
-    figure: { value: '31', label: { de: 'Prüfungen bei jedem Lauf', en: 'checks on every run' } },
+    figure: { value: '32', label: { de: 'Prüfungen bei jedem Lauf', en: 'checks on every run' } },
   },
   {
     id: 'feste',

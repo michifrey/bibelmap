@@ -62,6 +62,7 @@
       "author": "Timothy Keller",
       "homepage": "https://gospelinlife.com/",
       "feed": "https://podcast.gospelinlife.com/feed.xml",
+      "archiveRss": true,
       "lang": "en",
       "kind": "podcast",
       "note": "Feed über Apple-Podcasts-ID 352660924 aufgelöst und durch einen erfolgreichen Abruf bestätigt. Überwiegend auslegend, die Stelle steht meist im Titel - daher gute Ortsausbeute zu erwarten.",
