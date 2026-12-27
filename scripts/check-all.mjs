@@ -22,6 +22,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const CHECKS = [
+  { name: 'Agenten-Entwurf', script: 'check-agent-draft.mjs' },
+  { name: 'Podcast-Bericht', script: 'check-media-report.mjs' },
   { name: 'Podcast-Archiv', script: 'check-media-rss.mjs' },
   // Zuerst die Büchertabelle: check:passages und parseRef messen daran.
   { name: 'Büchertabelle', script: 'check-books.mjs', ts: true },

@@ -23,7 +23,7 @@ inputs:
 
 outputs:
   changed:
-    description: '"true", wenn der Lauf etwas geändert hat.'
+    description: '"true", wenn lokale Änderungen als Entwurf gesichert werden müssen, auch bei bereits aktuellem Zweig.'
     value: ${{ steps.commit.outputs.changed }}
   url:
     description: 'Adresse des Entwurfs, sofern einer offen ist.'
@@ -65,8 +65,10 @@ runs:
         git fetch origin "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH" --depth=1 2>/dev/null || true
         if git rev-parse --verify -q "origin/$BRANCH" >/dev/null; then
           if [ "$(git rev-parse HEAD^{tree})" = "$(git rev-parse "origin/$BRANCH^{tree}")" ]; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "Der Entwurf steht schon auf genau diesem Stand." >> "$GITHUB_STEP_SUMMARY"
+            # Ein früherer Push kann gelungen sein, obwohl die PR-Erstellung
+            # scheiterte. Den PR-Schritt deshalb auch ohne neuen Push ausführen.
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Der Zweig steht schon auf genau diesem Stand; Entwurf prüfen." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
         fi

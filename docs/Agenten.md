@@ -58,6 +58,11 @@ Entwurf. Steht auf dem Zweig schon derselbe Stand, wird auch nicht geschoben:
 ein Commit, der nur seinen Zeitstempel ändert, sieht im Entwurf aus wie neue
 Arbeit.
 
+Der PR-Schritt wird bei identischem Zweigstand trotzdem wiederholt: Ein
+vorheriger Lauf kann den Zweig bereits gesichert haben und erst beim Öffnen
+des Entwurfs gescheitert sein. So genügt nach der Korrektur der Berechtigung
+ein erneuter Lauf, ohne einen künstlichen Datenwechsel zu benötigen.
+
 ## Was jeder tut
 
 ### Links (täglich)
@@ -101,6 +106,10 @@ kann, und die der Baubericht beide in seinen Zahlen zeigt:
   verloren 229 Folgen einmal unbemerkt ihr Sendedatum (die Geschichte steht im
   Kopf von `scripts/build-media.mjs`). BibleProject ist hier die Ausnahme: eine
   Buchübersichtsseite hat kein Sendedatum, das ist keine Panne.
+
+Die Datumszahl zählt alle Feed-Einträge, auch die ohne Bibelstelle. Eine
+thematische Sendung wie Mindmaps ist ohne Ortszuordnung deshalb kein
+Datumsfehler und benötigt dafür keinen Modell-Aufruf.
 
 Warum wöchentlich und nicht täglich: ein Abruf schreibt die
 zwischengespeicherten Feeds komplett neu, rund 1,5 MB. Täglich hiesse ein

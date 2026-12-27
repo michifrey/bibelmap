@@ -232,11 +232,13 @@ for (const source of sources) {
   /** Wie viele Folgen ein lesbares Sendedatum mitbringen. */
   let withDate = 0;
   for (const item of items) {
+    // Die Feed-Gesundheit hängt nicht von der Ortszuordnung ab: thematische
+    // Folgen ohne Bibelstelle können trotzdem ein gültiges Sendedatum haben.
+    if (isoDate(item.date)) withDate++;
     if (!item.title) continue;
     const refs = findRefs(`${item.title} ${item.summary}`, lexicon, books);
     if (!refs.length) continue; // topical episode — no passage, no place
     withRef++;
-    if (isoDate(item.date)) withDate++;
 
     const placeIds = new Set();
     const eras = new Set();
