@@ -166,8 +166,8 @@ jobs:
             tail -n 30 bericht.txt
             echo '```'
             echo
-            echo 'Je Quelle drei Zahlen: Einträge, davon mit Bibelstelle, davon mit'
-            echo 'Sendedatum. Fällt die dritte auf 0, ist der Datumsleser dran, nicht der Feed.'
+            echo 'Je Quelle drei Zahlen: Einträge insgesamt, Einträge mit Bibelstelle,'
+            echo 'Einträge mit Sendedatum (unabhängig von der Bibelstelle).'
             echo
             echo '---'
             echo '_Erzeugt von [Claude Code](https://claude.ai/code) über `.github/workflows/agent-podcasts.yml`._'
